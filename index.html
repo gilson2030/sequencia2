@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz de Sequências - Prof. Gilson</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #2e004f, #6e2c91);
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 4px;
+    }
+    .question {
+      margin-top: 20px;
+    }
+    .options label {
+      display: block;
+      background: #ffffff1a;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+    .options input {
+      margin-right: 10px;
+    }
+    button {
+      background: #8e44ad;
+      border: none;
+      padding: 12px 20px;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .progress-bar {
+      height: 20px;
+      background-color: #ccc;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+    .progress {
+      height: 100%;
+      background: linear-gradient(to right, #9b59b6, #6c3483);
+      width: 0%;
+      transition: width 0.3s;
+    }
+    #timer {
+      text-align: right;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Quiz: Sequência Numérica, PA e PG</h1>
+    <div id="start-form">
+      <label>Nome do Aluno:
+        <input type="text" id="nome" required>
+      </label>
+      <label>Disciplina:
+        <input type="text" id="disciplina" required>
+      </label>
+      <label>Professor:
+        <input type="text" id="professor" required>
+      </label>
+      <button onclick="startQuiz()">Iniciar Quiz</button>
+    </div>
+
+    <div id="quiz" style="display:none;">
+      <div id="timer">Tempo restante: <span id="time">300</span> segundos</div>
+      <div class="progress-bar"><div class="progress" id="progressBar"></div></div>
+      <div id="question-container"></div>
+      <button onclick="nextQuestion()">Próxima</button>
+    </div>
+
+    <div id="result" style="display:none;"></div>
+
+    <footer>Quiz desenvolvido pelo professor Gilson – conteúdo educacional – 2025</footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "Carlos começou a caminhar todos os dias. No primeiro dia andou 2 km, no segundo 4 km, no terceiro 8 km, e assim por diante. Ao observar os valores, nota-se que a quantidade de quilômetros caminhados dobra a cada dia. Qual o tipo da sequência?",
+        options: ["PA decrescente", "PG crescente", "Sequência alternada", "Sequência constante"],
+        answer: 1
+      },
+      {
+        q: "Em uma fazenda, o número de galinhas em cada galinheiro está distribuído assim: 20, 20, 20, 20, 20. Essa sequência é:",
+        options: ["Crescente e geométrica", "Decrescente e aritmética", "Constante e aritmética", "Alternada e geométrica"],
+        answer: 2
+      },
+      {
+        q: "Joana começou a receber uma bolsa de estudos de R$ 500,00. A cada mês, o valor aumentava R$ 50,00. A sequência dos valores é:",
+        options: ["PA crescente", "PG crescente", "Constante", "PG decrescente"],
+        answer: 0
+      },
+      {
+        q: "Observe a sequência: 100, 90, 80, 70, 60. Essa sequência é:",
+        options: ["Crescente e geométrica", "Decrescente e aritmética", "Constante e aritmética", "Alternada e geométrica"],
+        answer: 1
+      },
+      {
+        q: "Um cientista observa que uma cultura de bactérias dobra sua quantidade a cada hora: 1, 2, 4, 8, 16. A sequência é:",
+        options: ["PA crescente", "PG crescente", "PA decrescente", "PG decrescente"],
+        answer: 1
+      },
+      {
+        q: "Durante uma competição, os pontos acumulados por um time foram: 15, 30, 45, 60, 75. Essa sequência é:",
+        options: ["PG decrescente", "PA crescente", "Sequência constante", "Sequência alternada"],
+        answer: 1
+      },
+      {
+        q: "Um professor distribuiu folhas de atividade: 5, 10, 20, 40, 80. A sequência é:",
+        options: ["PA razão 5", "PG razão 2", "PG razão 3", "PA razão -10"],
+        answer: 1
+      },
+      {
+        q: "Em uma escada, cada degrau está a 0,2 m do anterior: 0,2 – 0,4 – 0,6 – 0,8 – 1,0. Essa sequência é:",
+        options: ["Constante", "PA crescente", "PG decrescente", "Alternada"],
+        answer: 1
+      },
+      {
+        q: "A sequência de preços de um produto foi: 200, 180, 162, 145,8. A sequência é:",
+        options: ["PA decrescente", "PG decrescente", "PG crescente", "Constante"],
+        answer: 1
+      },
+      {
+        q: "Observe a sequência: 3, 6, 9, 12, 15. A razão e classificação da sequência são:",
+        options: ["Razão 3 – PG crescente", "Razão 3 – PA crescente", "Razão 6 – PA decrescente", "Razão 6 – PG crescente"],
+        answer: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let timer;
+    let timeLeft = 300;
+
+    function startQuiz() {
+      if (!document.getElementById("nome").value || !document.getElementById("disciplina").value || !document.getElementById("professor").value) {
+        alert("Preencha todos os campos!");
+        return;
+      }
+      document.getElementById("start-form").style.display = "none";
+      document.getElementById("quiz").style.display = "block";
+      loadQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      timeLeft = 300;
+      document.getElementById("time").textContent = timeLeft;
+      timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("time").textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          alert("Tempo esgotado! Indo para a próxima questão.");
+          nextQuestion();
+        }
+      }, 1000);
+    }
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      const container = document.getElementById("question-container");
+      container.innerHTML = `
+        <div class="question">
+          <h2>Questão ${currentQuestion + 1}</h2>
+          <p>${q.q}</p>
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <label><input type="radio" name="option" value="${i}"> ${opt}</label>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      document.getElementById("progressBar").style.width = `${((currentQuestion) / questions.length) * 100}%`;
+    }
+
+    function nextQuestion() {
+      const selected = document.querySelector('input[name="option"]:checked');
+      if (!selected) {
+        alert("Você precisa selecionar uma resposta antes de prosseguir.");
+        return;
+      }
+      clearInterval(timer);
+      if (parseInt(selected.value) === questions[currentQuestion].answer) score++;
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+        startTimer();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("result").style.display = "block";
+      document.getElementById("progressBar").style.width = `100%`;
+      const nome = document.getElementById("nome").value;
+      const total = questions.length;
+      const percentual = Math.round((score / total) * 100);
+      document.getElementById("result").innerHTML = `
+        <h2>Resultado Final</h2>
+        <p><strong>Aluno:</strong> ${nome}</p>
+        <p><strong>Acertos:</strong> ${score} de ${total} (${percentual}%)</p>
+        <h3>Gabarito:</h3>
+        <ol>
+          ${questions.map((q, i) => `<li>${q.options[q.answer]}</li>`).join("")}
+        </ol>
+      `;
+    }
+  </script>
+</body>
+</html>
